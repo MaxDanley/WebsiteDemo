@@ -3,31 +3,602 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager Demo</title>
+    <meta name="description" content="Done. Project Solutions provides expert construction project management, custom dashboards, scheduling, and cost management services. Your Vision, Our Expertise.">
+    <meta name="keywords" content="construction project management, project scheduling, cost management, construction dashboards, pre-construction services">
+    <meta name="author" content="Done. Project Solutions">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Done. Project Solutions | Construction Project Management Experts">
+    <meta property="og:description" content="Expert construction project management services. Custom dashboards, scheduling, cost management, and pre-construction support.">
+    <meta property="og:url" content="https://doneprojectsolutions.com">
+
+    <title>Done. Project Solutions | Construction Project Management Experts</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Task Manager</h1>
-        <div class="add-task">
-            <input type="text" id="taskInput" placeholder="Enter a new task...">
-            <select id="prioritySelect">
-                <option value="low">Low Priority</option>
-                <option value="medium">Medium Priority</option>
-                <option value="high">High Priority</option>
-            </select>
-            <button id="addBtn">Add Task</button>
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <span class="logo-done">done.</span>
+                <span class="logo-tagline">Project Solutions</span>
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="index.html" class="nav__link active">Home</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="services.html" class="nav__link">Services</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="about.html" class="nav__link">About Us</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="contact.html" class="nav__link">Contact</a>
+                    </li>
+                </ul>
+                <button class="nav__close" id="nav-close" aria-label="Close menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="nav__actions">
+                <a href="contact.html" class="btn btn--primary nav__cta">Get Started</a>
+                <button class="nav__toggle" id="nav-toggle" aria-label="Open menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero__bg">
+                <div class="hero__pattern"></div>
+            </div>
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <span class="hero__badge">Construction Project Excellence</span>
+                    <h1 class="hero__title">
+                        Your Vision,<br>
+                        <span class="text-gradient">Our Expertise</span>
+                    </h1>
+                    <p class="hero__description">
+                        We provide the structure and expertise you need to make data-driven decisions
+                        with confidence on your construction projects. From pre-construction to completion,
+                        we're your trusted partner in project success.
+                    </p>
+                    <div class="hero__actions">
+                        <a href="contact.html" class="btn btn--primary btn--large">
+                            Start Your Project
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="services.html" class="btn btn--outline btn--large">
+                            Explore Services
+                        </a>
+                    </div>
+                </div>
+                <div class="hero__visual">
+                    <div class="hero__card hero__card--main">
+                        <div class="dashboard-preview">
+                            <div class="dashboard-header">
+                                <span class="dashboard-dot"></span>
+                                <span class="dashboard-dot"></span>
+                                <span class="dashboard-dot"></span>
+                            </div>
+                            <div class="dashboard-content">
+                                <div class="dashboard-chart">
+                                    <div class="chart-bar" style="--height: 60%"></div>
+                                    <div class="chart-bar" style="--height: 80%"></div>
+                                    <div class="chart-bar" style="--height: 45%"></div>
+                                    <div class="chart-bar" style="--height: 90%"></div>
+                                    <div class="chart-bar" style="--height: 70%"></div>
+                                </div>
+                                <div class="dashboard-stats">
+                                    <div class="stat-mini">
+                                        <span class="stat-label">On Track</span>
+                                        <span class="stat-value text-success">94%</span>
+                                    </div>
+                                    <div class="stat-mini">
+                                        <span class="stat-label">Budget</span>
+                                        <span class="stat-value">$2.4M</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero__card hero__card--floating hero__card--1">
+                        <div class="floating-stat">
+                            <div class="floating-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div class="floating-text">
+                                <span class="floating-value">70%</span>
+                                <span class="floating-label">More Likely On Track</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero__card hero__card--floating hero__card--2">
+                        <div class="floating-stat">
+                            <div class="floating-icon icon--warning">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="floating-text">
+                                <span class="floating-value">8-14%</span>
+                                <span class="floating-label">Change Order Costs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__scroll">
+                <a href="#stats" class="scroll-indicator">
+                    <span>Scroll to explore</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M19 12l-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats" id="stats">
+            <div class="container">
+                <div class="stats__grid">
+                    <div class="stat-card">
+                        <div class="stat-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card__number">70%</div>
+                        <div class="stat-card__label">More Likely to Stay On Track</div>
+                        <p class="stat-card__desc">Projects using advanced scheduling methods</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__icon icon--warning">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card__number">8-14%</div>
+                        <div class="stat-card__label">Average Cost Increase</div>
+                        <p class="stat-card__desc">From unmanaged change orders</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__icon icon--info">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card__number">30%</div>
+                        <div class="stat-card__label">Industry Success Rate</div>
+                        <p class="stat-card__desc">Projects finishing on schedule and under budget</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__icon icon--danger">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="stat-card__number">75%</div>
+                        <div class="stat-card__label">Projects Over Budget</div>
+                        <p class="stat-card__desc">In 2024 alone - don't be a statistic</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Overview -->
+        <section class="services-overview" id="services">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">What We Do</span>
+                    <h2 class="section-title">Comprehensive Project Solutions</h2>
+                    <p class="section-description">
+                        From initial planning to final delivery, we provide the tools and expertise
+                        to keep your construction projects on track and under budget.
+                    </p>
+                </div>
+
+                <div class="services__grid">
+                    <article class="service-card">
+                        <div class="service-card__icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                                <line x1="9" y1="21" x2="9" y2="9"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Custom Dashboards</h3>
+                        <p class="service-card__description">
+                            Real-time visibility into cash flow projections, construction schedules,
+                            budget tracking, material procurement status, and key success metrics.
+                        </p>
+                        <ul class="service-card__features">
+                            <li>Cash Flow Projections</li>
+                            <li>Budget Tracking</li>
+                            <li>Schedule Monitoring</li>
+                            <li>KPI Analytics</li>
+                        </ul>
+                        <a href="services.html#dashboards" class="service-card__link">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-card__icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Pre-Construction</h3>
+                        <p class="service-card__description">
+                            Set your project up for success from day one with comprehensive planning,
+                            budgeting, and coordination services.
+                        </p>
+                        <ul class="service-card__features">
+                            <li>Project Scheduling</li>
+                            <li>Value Engineering</li>
+                            <li>Bidding Support</li>
+                            <li>Permitting Guidance</li>
+                        </ul>
+                        <a href="services.html#preconstruction" class="service-card__link">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-card__icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Scheduling & Resources</h3>
+                        <p class="service-card__description">
+                            Optimize your project timeline and resource allocation with expert
+                            scheduling and procurement planning.
+                        </p>
+                        <ul class="service-card__features">
+                            <li>Schedule Development</li>
+                            <li>Cost-Loaded Schedules</li>
+                            <li>Resource Allocation</li>
+                            <li>Procurement Planning</li>
+                        </ul>
+                        <a href="services.html#scheduling" class="service-card__link">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-card__icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <line x1="12" y1="1" x2="12" y2="23"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Cost Management</h3>
+                        <p class="service-card__description">
+                            Keep your project financially healthy with comprehensive budget oversight
+                            and proactive cost control strategies.
+                        </p>
+                        <ul class="service-card__features">
+                            <li>Budget Oversight</li>
+                            <li>Contingency Planning</li>
+                            <li>Margin Forecasting</li>
+                            <li>Change Order Management</li>
+                        </ul>
+                        <a href="services.html#cost" class="service-card__link">
+                            Learn More
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="services__cta">
+                    <a href="services.html" class="btn btn--primary btn--large">
+                        View All Services
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="why-us">
+            <div class="container">
+                <div class="why-us__grid">
+                    <div class="why-us__content">
+                        <span class="section-badge">Why Choose Us</span>
+                        <h2 class="section-title">Data-Driven Decisions for Project Success</h2>
+                        <p class="why-us__description">
+                            In an industry where 75% of projects exceed their budget and only 30% finish
+                            on schedule, having the right partner makes all the difference. We bring
+                            clarity to complexity.
+                        </p>
+
+                        <div class="why-us__features">
+                            <div class="feature-item">
+                                <div class="feature-item__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-item__content">
+                                    <h4>Real-Time Insights</h4>
+                                    <p>Make informed decisions with live data on schedules, budgets, and project health.</p>
+                                </div>
+                            </div>
+
+                            <div class="feature-item">
+                                <div class="feature-item__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-item__content">
+                                    <h4>Expert Partnership</h4>
+                                    <p>Seasoned professionals who understand construction challenges inside and out.</p>
+                                </div>
+                            </div>
+
+                            <div class="feature-item">
+                                <div class="feature-item__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-item__content">
+                                    <h4>Risk Mitigation</h4>
+                                    <p>Proactive identification and management of potential issues before they escalate.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="why-us__visual">
+                        <div class="process-visual">
+                            <div class="process-step">
+                                <div class="process-step__number">01</div>
+                                <div class="process-step__content">
+                                    <h4>Discovery</h4>
+                                    <p>We learn your project goals and challenges</p>
+                                </div>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-step__number">02</div>
+                                <div class="process-step__content">
+                                    <h4>Strategy</h4>
+                                    <p>Custom solutions tailored to your needs</p>
+                                </div>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-step__number">03</div>
+                                <div class="process-step__content">
+                                    <h4>Execute</h4>
+                                    <p>Implementation with ongoing support</p>
+                                </div>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-step__number">04</div>
+                                <div class="process-step__content">
+                                    <h4>Deliver</h4>
+                                    <p>Project success, on time and on budget</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header section-header--center">
+                    <span class="section-badge">Client Success Stories</span>
+                    <h2 class="section-title">Trusted by Industry Leaders</h2>
+                    <p class="section-description">
+                        See how we've helped our clients achieve their project goals
+                        with clarity, efficiency, and confidence.
+                    </p>
+                </div>
+
+                <div class="testimonials__grid">
+                    <article class="testimonial-card">
+                        <div class="testimonial-card__content">
+                            <svg class="testimonial-card__quote" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                            </svg>
+                            <p class="testimonial-card__text">
+                                "done. provided lots of great creative suggestions on how we can align
+                                incentives with our contractors and keep everyone focused on the same goals.
+                                Their dashboard gave us visibility we never had before."
+                            </p>
+                        </div>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">ER</div>
+                            <div class="testimonial-card__info">
+                                <span class="testimonial-card__name">Everwood Reserve</span>
+                                <span class="testimonial-card__role">Development Project</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial-card">
+                        <div class="testimonial-card__content">
+                            <svg class="testimonial-card__quote" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                            </svg>
+                            <p class="testimonial-card__text">
+                                "done. took their time learning about our project and not just the numbers,
+                                but the vision behind it. They became true partners in bringing our
+                                development to life on schedule."
+                            </p>
+                        </div>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar">CP</div>
+                            <div class="testimonial-card__info">
+                                <span class="testimonial-card__name">Commercial Partner</span>
+                                <span class="testimonial-card__role">Multi-Phase Development</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-card">
+                    <div class="cta-card__content">
+                        <h2 class="cta-card__title">Ready to Transform Your Project Management?</h2>
+                        <p class="cta-card__description">
+                            Let's discuss how we can bring clarity, efficiency, and confidence to your
+                            next construction project. Schedule a consultation today.
+                        </p>
+                        <div class="cta-card__actions">
+                            <a href="mailto:contactus@doneprojectsolutions.com?subject=Project%20Consultation%20Request&body=Hello%20Done%20Project%20Solutions%2C%0A%0AI'm%20interested%20in%20learning%20more%20about%20your%20services%20for%20my%20upcoming%20project.%0A%0AProject%20Type%3A%20%0AEstimated%20Timeline%3A%20%0ABudget%20Range%3A%20%0A%0APlease%20contact%20me%20to%20schedule%20a%20consultation.%0A%0AThank%20you!" class="btn btn--white btn--large">
+                                Schedule Consultation
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </a>
+                            <a href="contact.html" class="btn btn--ghost btn--large">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                    <div class="cta-card__visual">
+                        <div class="cta-graphic">
+                            <div class="cta-graphic__circle"></div>
+                            <div class="cta-graphic__circle"></div>
+                            <div class="cta-graphic__circle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <a href="index.html" class="footer__logo">
+                        <span class="logo-done">done.</span>
+                        <span class="logo-tagline">Project Solutions</span>
+                    </a>
+                    <p class="footer__description">
+                        Providing structure and expertise for data-driven construction
+                        project management. Your vision, our expertise.
+                    </p>
+                    <div class="footer__social">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer__links">
+                    <h4 class="footer__heading">Quick Links</h4>
+                    <ul class="footer__list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__links">
+                    <h4 class="footer__heading">Services</h4>
+                    <ul class="footer__list">
+                        <li><a href="services.html#dashboards">Custom Dashboards</a></li>
+                        <li><a href="services.html#preconstruction">Pre-Construction</a></li>
+                        <li><a href="services.html#scheduling">Scheduling</a></li>
+                        <li><a href="services.html#cost">Cost Management</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__contact">
+                    <h4 class="footer__heading">Contact Us</h4>
+                    <ul class="footer__list">
+                        <li>
+                            <a href="mailto:contactus@doneprojectsolutions.com">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                contactus@doneprojectsolutions.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p class="footer__copyright">
+                    &copy; 2024 Done. Project Solutions. All rights reserved.
+                </p>
+            </div>
         </div>
-        <div class="filters">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="active">Active</button>
-            <button class="filter-btn" data-filter="completed">Completed</button>
-        </div>
-        <ul id="taskList"></ul>
-        <div class="stats">
-            <span id="stats"></span>
-        </div>
-    </div>
+    </footer>
+
     <script src="app.js"></script>
 </body>
 </html>

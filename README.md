@@ -1,150 +1,61 @@
-# Task Manager Demo - Refactoring Example
+# Website Demo
 
-A simple task management web application demonstrating code refactoring best practices.
+A React.js starter application.
 
-## Refactoring Summary
+## Getting Started
 
-### Before: Complex God Function
+### Prerequisites
 
-The original code contained a single monolithic `handleTaskOperations()` function (123 lines) that violated multiple SOLID principles:
+- Node.js (v14 or higher)
+- npm or yarn
 
-**Problems:**
-- ❌ Violated Single Responsibility Principle (handled 5 different operations)
-- ❌ Deeply nested conditionals (4+ levels)
-- ❌ Manual for-loops instead of modern array methods
-- ❌ Repetitive error handling code
-- ❌ Mixed concerns and responsibilities
-- ❌ Difficult to test and maintain
-- ❌ Unclear function signature with multiple parameter meanings
+### Installation
 
-### After: Focused, Single-Responsibility Functions
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd WebsiteDemo
+   ```
 
-The refactored code splits the monolithic function into 7 clear, focused functions:
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-**Improvements:**
-- ✅ `findTaskById()` - Reusable helper using `Array.find()`
-- ✅ `persistAndRefresh()` - Extracted common UI update pattern
-- ✅ `createTask()` - Clear task creation logic
-- ✅ `deleteTask()` - Simplified deletion using `Array.findIndex()`
-- ✅ `toggleTaskCompletion()` - Focused toggle logic
-- ✅ `getFilteredTasks()` - Object map pattern for filtering
-- ✅ `getTaskStats()` - Elegant `Array.reduce()` for statistics
+### Available Scripts
 
-## Key Refactoring Techniques Applied
+In the project directory, you can run:
 
-### 1. Single Responsibility Principle
-Each function now does exactly one thing:
-```javascript
-// Before: One function doing everything
-handleTaskOperations('add', null, {text, priority})
-handleTaskOperations('delete', taskId, null)
-handleTaskOperations('toggle', taskId, null)
+#### `npm start`
 
-// After: Dedicated functions
-createTask(text, priority)
-deleteTask(taskId)
-toggleTaskCompletion(taskId)
-```
+Runs the app in development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-### 2. Modern Array Methods
-Replaced manual loops with declarative array methods:
-```javascript
-// Before: Manual loop
-for (let i = 0; i < tasks.length; i++) {
-    if (tasks[i].completed) {
-        filteredTasks.push(tasks[i]);
-    }
-}
+#### `npm test`
 
-// After: Array.filter()
-tasks.filter(task => task.completed)
-```
+Launches the test runner in interactive watch mode.
 
-### 3. Extract Helper Functions
-Created reusable helpers to eliminate duplication:
-```javascript
-// Helper used multiple times
-function findTaskById(taskId) {
-    return tasks.find(task => task.id === taskId);
-}
+#### `npm run build`
 
-// Centralizes common pattern
-function persistAndRefresh() {
-    saveTasksToStorage();
-    renderTasks();
-    updateStats();
-}
-```
+Builds the app for production to the `build` folder.
 
-### 4. Object Mapping Pattern
-Replaced nested if-else with object lookup:
-```javascript
-// Before: Nested if-else
-if (filter === 'all') {
-    return tasks;
-} else if (filter === 'active') {
-    // ...
-} else if (filter === 'completed') {
-    // ...
-}
-
-// After: Object map
-const filterMap = {
-    all: () => tasks,
-    active: () => tasks.filter(task => !task.completed),
-    completed: () => tasks.filter(task => task.completed)
-};
-return (filterMap[filter] || filterMap.all)();
-```
-
-### 5. Array.reduce() for Aggregation
-Elegant statistics calculation in a single pass:
-```javascript
-// Before: Multiple variables and manual counting
-let total = tasks.length;
-let completed = 0;
-let active = 0;
-// ... multiple if statements
-
-// After: Single reduce operation
-return tasks.reduce((stats, task) => {
-    stats.total++;
-    stats[task.completed ? 'completed' : 'active']++;
-    stats[`${task.priority}Priority`]++;
-    return stats;
-}, { /* initial stats */ });
-```
-
-## Benefits of Refactoring
-
-1. **Readability** - Code intent is immediately clear from function names
-2. **Maintainability** - Changes are isolated to specific functions
-3. **Testability** - Each function can be tested independently
-4. **Reusability** - Helper functions can be used in multiple places
-5. **Debugging** - Easier to locate and fix issues
-6. **Performance** - No functional changes, behavior remains identical
-
-## How to Run
-
-Simply open `index.html` in a web browser. The application uses:
-- Vanilla JavaScript (no frameworks)
-- LocalStorage for persistence
-- Modern ES6+ syntax
-
-## File Structure
+## Project Structure
 
 ```
 WebsiteDemo/
-├── index.html      # HTML structure
-├── style.css       # Styling
-├── app.js          # Refactored JavaScript logic
-└── README.md       # This file
+├── public/
+│   └── index.html
+├── src/
+│   ├── App.css
+│   ├── App.js
+│   ├── index.css
+│   └── index.js
+├── package.json
+└── README.md
 ```
 
-## Learning Takeaways
+## Learn More
 
-This refactoring demonstrates that:
-- **Code should be written for humans first, computers second**
-- **Small, focused functions are easier to understand than large, complex ones**
-- **Modern JavaScript provides powerful tools for cleaner code**
-- **Refactoring maintains behavior while improving structure**
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+
+To learn React, check out the [React documentation](https://reactjs.org/).
